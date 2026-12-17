@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient Descent for Linear Regression</title>
+  </head>
+  <body>
+    <header>
+      <h1>Gradient Descent for Linear Regression</h1>
+      <p>
+        Fit the line <i>ŷ</i> = <i>ω</i><sub>0</sub> + <i>ω</i><sub>1</sub><i>x</i> by repeatedly
+        stepping downhill on the cost surface <i>J</i>(<i>ω</i><sub>0</sub>, <i>ω</i><sub>1</sub>).
+      </p>
+    </header>
+
+    <section class="card controls">
+      <div class="group">
+        <label>Number of points <i>n</i>
+          <input id="n" type="number" min="1" max="200" step="1" value="8" />
+        </label>
+        <button id="generate">Generate data</button>
+      </div>
+      <div class="group">
+        <label>Learning rate α
+          <input id="lr" type="number" min="0" step="0.01" value="0.05" />
+        </label>
+        <label>Start <i>ω</i><sub>0</sub>
+          <input id="w0" type="number" step="0.5" value="0" />
+        </label>
+        <label>Start <i>ω</i><sub>1</sub>
+          <input id="w1" type="number" step="0.5" value="0" />
+        </label>
+      </div>
+      <div class="group">
+        <button id="step">Step</button>
+        <button id="run" class="primary">Run</button>
+        <button id="reset">Reset</button>
+        <label>Steps / frame
+          <input id="speed" type="range" min="1" max="50" value="2" />
+        </label>
+      </div>
+      <div class="group status">
+        <span>Iteration <b id="iter">0</b></span>
+        <span id="status" class="status-msg"></span>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Minimizing the cost: path on <i>J</i>(<i>ω</i><sub>0</sub>, <i>ω</i><sub>1</sub>)</h2>
+        <div class="plot-wrap">
+          <canvas id="contour-plot"></canvas>
+          <div id="contour-tip" class="tooltip" hidden></div>
+        </div>
+        <p class="hint">
+          Colours show the cost (dark = low). Each red dot is one gradient-descent step, moving against
+          the gradient (white arrow, −∇<i>J</i>) toward the minimum (yellow ×).
+          <b>Hover</b> over a point to see its values. <b>Click anywhere</b> to start from a new point.
+        </p>
+      </section>
+      <section class="card">
+        <h2>Data and fitted line</h2>
+        <canvas id="data-plot"></canvas>
+        <p class="hint">
+          Blue: current line. Red dashes: residuals <i>ŷ</i><sub>i</sub> − <i>y</i><sub>i</sub>.
+          Grey dashes: exact least-squares line.
+        </p>
+      </section>
+      <section class="card">
+        <h2>Cost per iteration</h2>
+        <canvas id="history-plot"></canvas>
+        <p class="hint">Grey dashes: the lowest possible cost <i>J</i>*.</p>
+      </section>
+      <section class="card">
+        <h2>Cost function and update rule</h2>
+        <div id="formula" class="formula"></div>
+      </section>
+    </main>
+
+    <section class="card">
+      <h2>Data points</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><i>i</i></th>
+              <th>(<i>x</i><sub>i</sub>, <i>y</i><sub>i</sub>)</th>
+              <th><i>ŷ</i><sub>i</sub> = <i>ω</i><sub>0</sub> + <i>ω</i><sub>1</sub><i>x</i><sub>i</sub></th>
+              <th><i>ŷ</i><sub>i</sub> − <i>y</i><sub>i</sub></th>
+              <th>(<i>ŷ</i><sub>i</sub> − <i>y</i><sub>i</sub>)<sup>2</sup></th>
+              <th class="grad">
+                <sup>2</sup>⁄<sub><i>n</i></sub>(<i>ŷ</i><sub>i</sub> − <i>y</i><sub>i</sub>)
+                <div class="sub">term of ∂<i>J</i>/∂<i>ω</i><sub>0</sub></div>
+              </th>
+              <th class="grad">
+                <sup>2</sup>⁄<sub><i>n</i></sub>(<i>ŷ</i><sub>i</sub> − <i>y</i><sub>i</sub>)<i>x</i><sub>i</sub>
+                <div class="sub">term of ∂<i>J</i>/∂<i>ω</i><sub>1</sub></div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

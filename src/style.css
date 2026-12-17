@@ -1,0 +1,159 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 24px;
+  max-width: 1280px;
+}
+
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header p { margin: 0 0 16px; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: flex-end;
+}
+
+.group { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+input[type='number'] {
+  width: 90px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+input[type='range'] { width: 120px; }
+
+button {
+  padding: 7px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+button:hover { background: #f1f5f9; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 72px; }
+button.primary:hover { background: #1d4ed8; }
+
+.status { gap: 16px; font-size: 0.9rem; align-self: center; }
+.status-msg.good { color: #15803d; font-weight: 600; }
+.status-msg.bad { color: #dc2626; font-weight: 600; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 0 16px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
+#contour-plot { cursor: crosshair; }
+
+.plot-wrap { position: relative; }
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  min-width: 170px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+.tooltip[hidden] { display: none; }
+.tooltip .tt-title { font-weight: 600; margin-bottom: 2px; color: #fde68a; }
+.tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
+.tooltip .tt-row span:first-child { color: #cbd5e1; }
+
+.hint { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+.formula h3 { margin: 12px 0 6px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.formula h3:first-child { margin-top: 0; }
+.eq { margin: 6px 0; line-height: 2.2; font-size: 0.95rem; overflow-x: auto; white-space: nowrap; }
+.eq.big { font-size: 1.1rem; }
+.hl { color: #7c3aed; }
+.explain { margin: 6px 0; font-size: 0.88rem; line-height: 2; }
+.explain.muted { line-height: 1.5; font-size: 0.82rem; }
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.2;
+  margin: 0 2px;
+}
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+
+.sum {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+  margin: 0 3px;
+}
+.sum .op { font-size: 1.5em; }
+.sum small { font-size: 0.6em; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.8rem; }
+
+.table-wrap { max-height: 420px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child, td.pt, th:nth-child(2) { text-align: left; }
+thead th { position: sticky; top: 0; background: #f1f5f9; font-weight: 600; }
+tfoot td { background: #f8fafc; font-weight: 500; }
+th.grad, td.grad { background: #f5f3ff; }
+thead th.grad { background: #ede9fe; }
+th .sub { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+td.grad .frac { font-size: 0.75em; }
+td.neg { color: #dc2626; }
+td.pos { color: #2563eb; }
